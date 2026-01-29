@@ -1,0 +1,97 @@
+.inicio-container {
+  padding-top: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-xl) 0;
+  border-bottom: 1px solid var(--border-color);
+
+  &-title {
+    font-size: 3.5rem;
+    color: black;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  &-subtitle {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: var(--spacing-md);
+  }
+
+  &-description {
+    max-width: 600px;
+    margin: 0 auto var(--spacing-lg);
+    font-size: 1.125rem;
+  }
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.section-description {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto var(--spacing-lg);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.element-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .card-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+    /* Grayscale icons filter if needed, but emojis are naturally colored. Keeping them for slight humanity or replacing with SVGs is better for strict B&W.
+       For strict compliance, we can start with grayscale. */
+    filter: grayscale(100%);
+  }
+
+  h3 {
+    margin-bottom: var(--spacing-sm);
+    color: black;
+  }
+
+  p {
+    flex-grow: 1;
+  }
+
+  .tag {
+    display: inline-block;
+    background: #f0f0f0;
+    color: black;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: var(--radius-sm);
+    font-family: monospace;
+    font-size: 0.875rem;
+    align-self: flex-start;
+    margin-top: var(--spacing-md);
+  }
+}
+
+.tech-note {
+  background: white;
+  border: 1px solid black;
+
+  h4 {
+    color: black;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: var(--spacing-sm);
+  }
+}

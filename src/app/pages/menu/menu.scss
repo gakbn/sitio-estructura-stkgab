@@ -1,0 +1,132 @@
+.page-container {
+  padding-top: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--spacing-lg);
+
+  .page-intro {
+    font-size: 1.25rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.menu-type-item {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-sm);
+  border: 1px solid transparent;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &:hover {
+    border-color: #ddd;
+
+    .icon {
+      transform: scale(1.1);
+    }
+  }
+
+  .icon {
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 1px solid black;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+  }
+
+  .content {
+    h3 {
+      font-size: 1.125rem;
+      margin-bottom: 0.25rem;
+      color: black;
+      text-decoration: underline;
+    }
+
+    p {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
+  }
+}
+
+.practice-box {
+  background: white;
+  border: 1px dashed black;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-lg);
+
+  h3 {
+    color: black;
+    font-size: 1.1rem;
+  }
+}
+
+.clicks-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  font-weight: 600;
+  color: var(--text-secondary);
+
+  .step,
+  .step-final {
+    padding: 0.5rem 1rem;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: var(--radius-sm);
+  }
+
+  .step-final {
+    background: black;
+    color: white;
+    border-color: black;
+  }
+
+  .arrow {
+    color: black;
+  }
+}
+
+.stat-box {
+  text-align: center;
+  padding: var(--spacing-lg);
+  background: white;
+  border: 2px solid black;
+  border-radius: var(--radius-lg);
+  color: black;
+
+  .stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .stat-desc {
+    font-size: 1rem;
+  }
+}

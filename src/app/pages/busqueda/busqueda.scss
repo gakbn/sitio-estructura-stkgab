@@ -1,0 +1,258 @@
+.page-container {
+  padding-top: var(--spacing-xl);
+  min-height: 80vh;
+}
+
+.search-hero {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+
+  .page-title {
+    margin-bottom: var(--spacing-sm);
+    color: black;
+  }
+}
+
+.search-box-wrapper {
+  max-width: 600px;
+  margin: var(--spacing-lg) auto;
+  position: relative;
+}
+
+.search-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: var(--radius-full);
+  padding: 0.5rem 1rem;
+  border: 2px solid black;
+  /* High contrast border */
+  transition: all var(--transition-normal);
+
+  &:focus-within {
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .search-icon {
+    font-size: 1.25rem;
+    margin-right: 0.5rem;
+    filter: grayscale(100%);
+  }
+
+  .search-input {
+    flex: 1;
+    border: none;
+    font-size: 1.125rem;
+    padding: 0.5rem;
+    outline: none;
+    font-family: inherit;
+    color: black;
+    background: transparent;
+
+    &::placeholder {
+      color: #999;
+    }
+  }
+
+  .clear-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #999;
+    cursor: pointer;
+    padding: 0 0.5rem;
+
+    &:hover {
+      color: black;
+    }
+  }
+}
+
+.filters-bar {
+  margin-top: var(--spacing-md);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-lg);
+  font-size: 0.9rem;
+  color: #555;
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .filter-select {
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid black;
+    background: white;
+    color: black;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+
+    &:focus {
+      background: #f0f0f0;
+    }
+  }
+}
+
+.results-area {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.results-meta {
+  margin-bottom: var(--spacing-md);
+  color: #555;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.results-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.result-card {
+  display: flex;
+  align-items: flex-start;
+  background: white;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  border: 1px solid #ddd;
+  transition: all var(--transition-fast);
+  color: inherit;
+
+  &:hover {
+    border-color: black;
+    background: #fafafa;
+
+    .card-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    h3 {
+      text-decoration: underline;
+    }
+  }
+
+  .card-icon {
+    font-size: 1.5rem;
+    margin-right: var(--spacing-md);
+    padding-top: 0.25rem;
+    filter: grayscale(100%);
+  }
+
+  .card-content {
+    flex: 1;
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      margin-bottom: 0.25rem;
+      flex-wrap: wrap;
+
+      h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        color: black;
+      }
+
+      .badge {
+        font-size: 0.75rem;
+        background: black;
+        color: white;
+        padding: 0.1rem 0.5rem;
+        border-radius: var(--radius-full);
+      }
+    }
+
+    p {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .keywords {
+      display: flex;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: #999;
+      font-style: italic;
+    }
+  }
+
+  .card-arrow {
+    font-size: 1.25rem;
+    color: black;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all var(--transition-fast);
+    align-self: center;
+    margin-left: var(--spacing-md);
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: #777;
+
+  .empty-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+    animation: bounce 2s infinite;
+    filter: grayscale(100%);
+  }
+
+  .popular-tags {
+    margin-top: var(--spacing-md);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+
+    .tag-btn {
+      background: white;
+      border: 1px solid #ccc;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      font-family: inherit;
+      color: black;
+      transition: all var(--transition-fast);
+
+      &:hover {
+        background: black;
+        color: white;
+        border-color: black;
+      }
+    }
+  }
+}
+
+@keyframes bounce {
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-10px);
+  }
+
+  60% {
+    transform: translateY(-5px);
+  }
+}

@@ -1,0 +1,85 @@
+<div class="container page-container">
+
+  <div class="search-hero">
+    <h1 class="page-title">Búsqueda Inteligente</h1>
+    <p class="page-intro">
+      Encuentra rápidamente cualquier tema, concepto o página dentro de nuestra estructura.
+    </p>
+
+    <!-- Search Input Area -->
+    <div class="search-box-wrapper">
+      <div class="search-input-group">
+        <span class="search-icon">🔍</span>
+        <input type="text" [(ngModel)]="query" (input)="doSearch()" placeholder="Ej. menú, breadcrumbs, estructura..."
+          class="search-input" autofocus />
+        <button *ngIf="query" (click)="clear()" class="clear-btn">✕</button>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar">
+        <div class="filter-group">
+          <span class="filter-label">Tipo:</span>
+          <select [(ngModel)]="filters.type" (change)="doSearch()" class="filter-select">
+            <option value="todos">Todos</option>
+            <option value="pagina">Páginas</option>
+            <option value="seccion">Secciones</option>
+          </select>
+        </div>
+
+        <div class="filter-group" *ngIf="sections.length > 0">
+          <span class="filter-label">Sección:</span>
+          <select [(ngModel)]="filters.section" (change)="doSearch()" class="filter-select">
+            <option value="todas">Todas</option>
+            <option *ngFor="let s of sections" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Area -->
+  <div class="results-area">
+
+    <ng-container *ngIf="results$ | async as results">
+
+      <div class="results-meta">
+        <span *ngIf="results.length > 0">Se encontraron {{ results.length }} resultados</span>
+        <span *ngIf="results.length === 0 && query">No encontramos nada para "{{ query }}"</span>
+      </div>
+
+      <div class="results-grid" *ngIf="results.length > 0">
+        <a *ngFor="let item of results" [routerLink]="item.path" class="result-card">
+          <div class="card-icon">
+            {{ item.type === 'pagina' ? '📄' : '📑' }}
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h3>{{ item.title }}</h3>
+              <span class="badge">{{ item.section }}</span>
+            </div>
+            <p>{{ item.description }}</p>
+            <div class="keywords">
+              <span *ngFor="let k of item.keywords.slice(0,3)">#{{ k }}</span>
+            </div>
+          </div>
+          <div class="card-arrow">→</div>
+        </a>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="results.length === 0 && !query">
+        <div class="empty-icon">👈</div>
+        <p>Escribe algo arriba para comenzar a buscar.</p>
+        <div class="popular-tags">
+          <span>Prueba con:</span>
+          <button (click)="query='menu'; doSearch()" class="tag-btn">Menú</button>
+          <button (click)="query='inicio'; doSearch()" class="tag-btn">Inicio</button>
+          <button (click)="query='mapa'; doSearch()" class="tag-btn">Mapa</button>
+        </div>
+      </div>
+
+    </ng-container>
+
+  </div>
+
+</div>

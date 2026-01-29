@@ -1,0 +1,92 @@
+<div class="container page-container">
+  <div class="header-section">
+    <h1 class="page-title">Breadcrumbs o Migas de Pan</h1>
+    <p class="page-intro">
+      Inspirados en el cuento clásico de Hansel y Gretel, los breadcrumbs son rutas de navegación que muestran
+      exactamente dónde se encuentra el usuario dentro de la jerarquía del sitio web.
+    </p>
+  </div>
+
+  <div class="grid-2">
+    <!-- Benefits Section -->
+    <div class="card">
+      <h2>🏆 Beneficios Clave</h2>
+      <ul class="feature-list">
+        <li>
+          <span class="icon">🧭</span>
+          <div class="content">
+            <strong>Orientación instantánea</strong>
+            <p>El usuario sabe inmediatamente en qué nivel de profundidad se encuentra y puede visualizar el camino
+              recorrido.</p>
+          </div>
+        </li>
+        <li>
+          <span class="icon">🔙</span>
+          <div class="content">
+            <strong>Navegación simplificada</strong>
+            <p>Permite retroceder a niveles anteriores con un solo clic, sin usar el botón "atrás" del navegador
+              repetidamente.</p>
+          </div>
+        </li>
+        <li>
+          <span class="icon">🔍</span>
+          <div class="content">
+            <strong>Beneficio SEO</strong>
+            <p>Google utiliza breadcrumbs para comprender la estructura del sitio y puede mostrarlos en los resultados
+              de búsqueda.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="example-box">
+        <span class="label">Ejemplo Visual Prototípico:</span>
+        <div class="breadcrumb-demo">
+          <span>Inicio</span> > <span>Productos</span> > <span>Electrónica</span> > <span>Laptops</span> > <span
+            class="active">MacBook Pro 16"</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Implementation Section -->
+    <div class="card highlight-card">
+      <h2>🛠️ Cómo Implementar (Buenas Prácticas)</h2>
+      <ol class="step-list">
+        <li>
+          <strong>Ubicación:</strong> Justo debajo del menú principal, en la parte superior del contenido.
+        </li>
+        <li>
+          <strong>Posicionamiento:</strong> Donde los ojos miran naturalmente (zona superior izquierda).
+        </li>
+        <li>
+          <strong>Funcionalidad:</strong> Todos los segmentos deben ser clickeables excepto el último (página actual).
+        </li>
+        <li>
+          <strong>Datos estructurados:</strong> Implementa Schema markup (JSON-LD) para Google.
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Types Section -->
+  <section class="types-section">
+    <h2 class="section-title">Tipos de Breadcrumbs</h2>
+    <div class="grid-3">
+      <div class="card type-card">
+        <h3>1. Basadas en Jerarquía</h3>
+        <p>Muestran la estructura fija del sitio desde la página principal hasta la actual.</p>
+        <div class="mini-demo">Inicio > Blog > Tech > AI</div>
+      </div>
+
+      <div class="card type-card">
+        <h3>2. Basadas en Ruta</h3>
+        <p>Reflejan el camino real que el usuario siguió para llegar a la página actual.</p>
+        <div class="mini-demo">Inicio > Búsqueda "zapatos" > Resultados > Producto</div>
+      </div>
+
+      <div class="card type-card">
+        <h3>3. Basadas en Atributos</h3>
+        <p>Muestran filtros aplicados como color, talla, precio o marca seleccionados.</p>
+        <div class="mini-demo">Zapatos > Deportivos > Talla 38 > Nike</div>
+      </div>
+    </div>
+  </section>
+</div>

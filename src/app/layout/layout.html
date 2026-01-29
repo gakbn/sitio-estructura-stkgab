@@ -1,0 +1,59 @@
+<div class="layout-wrapper">
+  
+  <header class="navbar">
+    <div class="navbar-container">
+      <a routerLink="/" class="navbar-brand">
+        <span class="brand-icon">🌐</span>
+        Estructura<span class="brand-bold">Web</span>
+      </a>
+
+      <nav class="navbar-menu">
+        <a routerLink="/" 
+           routerLinkActive="active-link" 
+           [routerLinkActiveOptions]="{exact: true}" 
+           class="nav-link">Inicio</a>
+
+        <a routerLink="/breadcrumbs" routerLinkActive="active-link" class="nav-link">Breadcrumbs</a>
+        
+        <a routerLink="/elementos" routerLinkActive="active-link" class="nav-link">Elementos</a>
+        
+        <a routerLink="/menu" routerLinkActive="active-link" class="nav-link">Menú</a>
+        
+        <div class="nav-divider"></div>
+        
+        <a routerLink="/mapa-sitio" routerLinkActive="active-btn" class="nav-btn-outline">
+          Mapa del Sitio
+        </a>
+        <a routerLink="/busqueda" routerLinkActive="active-btn" class="nav-btn-filled">
+          🔍 Búsqueda
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="content-container">
+      <app-breadcrumb></app-breadcrumb>
+      
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>Estructura Web</h3>
+        <p>Proyecto educativo sobre arquitectura de información.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Enlaces</h3>
+        <ul class="footer-links">
+          <li><a routerLink="/">Inicio</a></li> <li><a routerLink="/elementos">Elementos</a></li> </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>Desarrollo Web Profesional &copy; 2026</small>
+    </div>
+  </footer>
+
+</div>
